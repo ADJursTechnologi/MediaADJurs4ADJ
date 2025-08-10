@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contenido Creativo - ADJurs Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2A5B84;  /* Azul corporativo */
+            --secondary: #F7931E; /* Naranja acento */
+            --light: #F5F7FA;
+            --dark: #2D3748;
+            --gray: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 50px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(247, 147, 30, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #E07C0C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(247, 147, 30, 0.4);
+        }
+        
+        /* Content Section */
+        .content-creative {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .content-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .content-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .content-card:hover .content-img img {
+            transform: scale(1.05);
+        }
+        
+        .content-info {
+            padding: 30px;
+        }
+        
+        .content-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .content-info p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        /* About Us Section */
+        .about-creative {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 80px 0;
+        }
+        
+        .process-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        .step-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            footer {
+                padding: 60px 0 30px;
+            }
+            
+            .footer-links {
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                margin-top: 15px;
+            }
+            
+            .nav-link {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <!-- Logo -->
+            <img src="https://i.ibb.co/Mk8Fzb0Z/ADJgroup2.jpg" alt="ADJurs Group" class="logo">
+            <nav>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#nosotros" class="nav-link">Nuestro Equipo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Contenido Creativo que Inspira</h1>
+            <p>Producción de contenido de alta calidad para blogs, videos y redes sociales que cuenta la historia de tu marca y atrae a tu audiencia.</p>
+            <a href="#contacto" class="btn">Saber más</a>
+        </div>
+    </section>
+
+    <!-- Content Creative Section -->
+    <section class="content-creative" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios de Contenido</h2>
+                <p>Soluciones creativas para cada canal y objetivo de marketing</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-img">
+                        <img src="https://wallpapers.com/images/hd/minimalist-social-media-logo-black-w4yaypjeb3x1jmqv.jpg" alt="Redes Sociales">
+                    </div>
+                    <div class="content-info">
+                        <h3>Contenido para Redes Sociales</h3>
+                        <p>Creación de posts, stories, reels y contenido interactivo diseñado para aumentar el engagement y construir comunidad.</p>
+                        <p>Desarrollamos estrategias específicas para cada plataforma (Instagram, Facebook, LinkedIn, TikTok) manteniendo una voz de marca consistente.</p>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-img">
+                        <img src="https://img.freepik.com/fotos-premium/equipo-fabricacion-videos_1426-19240.jpg?semt=ais_hybrid&w=740&q=80" alt="Producción Audiovisual">
+                    </div>
+                    <div class="content-info">
+                        <h3>Producción Audiovisual</h3>
+                        <p>Videos profesionales, animaciones y motion graphics que capturan la esencia de tu marca y comunican tus mensajes clave.</p>
+                        <p>Desde videos corporativos hasta contenido para redes sociales, producimos material de alta calidad que destaca entre el ruido digital.</p>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-img">
+                        <img src="https://media.istockphoto.com/id/626669886/es/foto/blogging-blog-palabra-codificador-de-palabras-usando-port%C3%A1til.jpg?s=612x612&w=0&k=20&c=TbUh5QkKe6mT-24vrZYtLjPBOh4WQPZ1ibtjwN6YiDk=" alt="Contenido Web">
+                    </div>
+                    <div class="content-info">
+                        <h3>Contenido Web & Blogging</h3>
+                        <p>Artículos, guías y recursos valiosos que posicionan a tu marca como autoridad en tu industria y mejoran tu SEO.</p>
+                        <p>Redacción estratégica que combina valor informativo con optimización para motores de búsqueda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Creative Team -->
+    <section class="about-creative" id="nosotros">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-img">
+                    <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="Equipo Creativo ADJurs">
+                </div>
+                <div class="about-text">
+                    <h3>Nuestro Equipo Creativo</h3>
+                    <p>En ADJurs Group contamos con un equipo multidisciplinario de creadores de contenido, diseñadores, redactores y productores audiovisuales apasionados por contar historias que conectan marcas con audiencias.</p>
+                    <p>Nos especializamos en entender la esencia de cada marca para desarrollar contenido auténtico que genere impacto. Nuestro proceso combina creatividad con estrategia, asegurando que cada pieza de contenido cumpla con objetivos comerciales específicos.</p>
+                    <p>Creemos en el poder de las buenas historias y en la importancia de mantener la autenticidad en cada mensaje. Más que creadores de contenido, somos arquitectos de experiencias digitales memorables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Proceso Creativo</h2>
+                <p>Metodología probada para desarrollar contenido efectivo</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Descubrimiento de Marca</h3>
+                        <p>Profundizamos en los valores, voz y objetivos de tu marca para crear contenido alineado con tu identidad.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Investigación de Audiencia</h3>
+                        <p>Analizamos a tu público objetivo para entender sus intereses, necesidades y comportamientos.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Desarrollo de Estrategia</h3>
+                        <p>Creamos un plan de contenido personalizado con calendario editorial y KPIs de desempeño.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Producción Creativa</h3>
+                        <p>Nuestro equipo desarrolla el contenido aplicando las mejores prácticas de diseño y storytelling.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Optimización y Publicación</h3>
+                        <p>Aseguramos que cada pieza esté optimizada para su canal específico antes de su lanzamiento.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Análisis y Mejora</h3>
+                        <p>Monitoreamos el desempeño y ajustamos la estrategia basados en datos y métricas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="ADJurs Group" class="footer-logo">
+            <div class="footer-links">
+                <a href="#servicios">Servicios</a>
+                <a href="#nosotros">Nuestro Equipo</a>
+                <a href="https://adrielduran.github.io/pol-ticapriv">Política de Privacidad</a>
+            </div>
+            <p class="copyright">© 2025 ADJurs Group. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
